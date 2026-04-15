@@ -118,6 +118,14 @@ public class CircularDoubleLinkedList<T>// : MonoBehaviour
             count++;
         }
     }
+    /*public void RecursiveTraverseInOrder(Action<Node<T>> action)
+    {
+        
+    }
+    public void RecursiveTraverseInReverse(Action<Node<T>> action)
+    {
+        
+    }*/
 
 
 }
