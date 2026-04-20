@@ -134,5 +134,25 @@ public class DoubleLinkedList<T> //: MonoBehaviour
         }
     }
 
+    public void RecursiveTraverse(Node<T> node, System.Action<Node<T>> action)
+    {
+        if (node == null)
+            return;
+
+        action(node);
+
+        RecursiveTraverse(node.Next, action);
+    }
+
+    public void RecursiveTraverseReverse(Node<T> node, System.Action<Node<T>> action)
+    {
+        if (node == null)
+            return;
+
+        RecursiveTraverseReverse(node.Next, action);
+
+        action(node);
+    }
+
 
 }

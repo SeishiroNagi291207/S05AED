@@ -2,15 +2,11 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public float step = 1.5f; 
 
-    // Update is called once per frame
-    void Update()
+    public void MoveTowardsPlayer(Transform player)
     {
-        
+        Vector3 dir = (player.position - transform.position).normalized;
+        transform.position += dir * step;
     }
 }

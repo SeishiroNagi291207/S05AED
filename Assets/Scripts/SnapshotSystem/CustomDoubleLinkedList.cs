@@ -1,5 +1,4 @@
 using UnityEngine;
-using Sirenix.OdinInspector;
 
 public class CustomDoubleLinkedList : DoubleLinkedList<SnapshotNode>
 {
@@ -7,54 +6,68 @@ public class CustomDoubleLinkedList : DoubleLinkedList<SnapshotNode>
 
     public void SaveTurn()
     {
-        //base.Add(value);
-
-        if(pointer == tail)
+        if (pointer == null)
         {
-            SnapshotNode snapshot = new SnapshotNode(GameManager.instance.player, Count);
-            base.Add(snapshot);
-            ResetPointer();
+            AddSnapshot();
+            return;
         }
-        else
+
+        if (pointer != tail)
         {
             RemoveFromPosition(pointer);
-            SnapshotNode snapshot = new SnapshotNode(GameManager.instance.player, Count);
-            base.Add(snapshot);
-            ResetPointer();
         }
 
-        
-    }   
+        AddSnapshot();
+    }
 
-    public void ResetPointer()
+    void AddSnapshot()
     {
+        SnapshotNode snapshot = new SnapshotNode(GameManager.instance.player, Count);
+        base.Add(snapshot);
         pointer = tail;
     }
 
-
     public void MoveBackwards()
     {
-        if(pointer.Prev == null) return;
-
+        if (pointer == null || pointer.Prev == null) return;
         pointer = pointer.Prev;
     }
+
     public void MoveForward()
     {
-        if (pointer.Next == null) return;
-
+        if (pointer == null || pointer.Next == null) return;
         pointer = pointer.Next;
     }
 
     public void LoadTurn(Player player)
     {
-        Debug.Log("Cargando el turno: "+ pointer.Value.Turn);
-        player.transform.position = pointer.Value.playerPosition;
-        player.transform.eulerAngles =  pointer.Value.playerRotation;
-        player.str = pointer.Value.str;
-        player.dtx = pointer.Value.dtx; 
-        player.spd = pointer.Value.spd; 
+        if (pointer == null) return;
 
+        var data = pointer.Value;
+
+        Debug.Log("Turno: " + data.Turn);
+
+        // Restaurar jugador
+        player.transform.position = data.playerPosition;
+        player.transform.eulerAngles = data.playerRotation;
+
+        player.str = data.str;
+        player.dtx = data.dtx;
+        player.spd = data.spd;
+
+        // Restaurar enemigos
+        Enemy[] enemies = GameManager.instance.GetEnemies();
+
+        for (int i = 0; i < enemies.Length; i++)
+        {
+            if (i < data.enemyPositions.Count)
+            {
+                enemies[i].transform.position = data.enemyPositions[i];
+            }
+        }
     }
-
-
+    public void GoToLast()
+    {
+        pointer = tail;
+    }
 }
